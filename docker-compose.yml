@@ -1,0 +1,14 @@
+services:
+  hdparm-android-build:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: hdparm-android-builder:latest
+    volumes:
+      - ./out:/out
+      - ./build-hdparm-android.sh:/work/build-hdparm-android.sh:ro
+    environment:
+      - JOBS=
+      - OUT_DIR=/out
+      - HDPARM_VERSION=9.65
+    command: ["/bin/bash", "/work/build-hdparm-android.sh"]
